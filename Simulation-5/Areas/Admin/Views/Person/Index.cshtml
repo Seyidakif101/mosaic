@@ -1,0 +1,43 @@
+﻿@model List<PersonGetVM>
+
+<div class="container">
+
+    <div class="row">
+
+        <div class="col-2">
+            <a class="btn btn-success" asp-action="Create">Create</a>
+        </div>
+
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th scope="col">Id</th>
+                    <th scope="col">Image</th>
+                    <th scope="col">Name</th>
+                    <th scope="col">Description</th>
+                    <th scope="col">IsName</th>
+                    <th scope="col">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var person in Model)
+                {
+                    <tr>
+                        <th scope="row">@person.Id</th>
+                        <td><img src="~/images/@person.ImagePath" /></td>
+                        <td>@person.Name</td>
+                        <td>@person.Description</td>
+                        <td>@person.IsiName</td>
+                        <td>
+                            <a asp-action="Update" asp-route-id="@person.Id" class="btn btn-warning">Update</a>
+                            <a asp-action="Delete" asp-route-id="@person.Id" class="btn btn-danger">Delete</a>
+
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+
+
+    </div>
+</div>
